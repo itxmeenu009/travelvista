@@ -1,4 +1,4 @@
-// AdOrbit sandbox. Only image data is accepted from the ad receiver.
+// AdOrbit sandbox. Render the winning image and HTTPS destination.
 (() => {
   const script = document.currentScript;
   const slotId = Number(script.dataset.slot);
@@ -28,14 +28,24 @@
         body:JSON.stringify({slotId,device,visitor})
       });
       if (!response.ok) return;
-      const {image} = await response.json();
+      const {image,destination} = await response.json();
+      if (!image || !destination) return;
+      const url = new URL(destination);
+      if (url.protocol !== "https:" || url.username || url.password) return;
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer sponsored";
+      link.style.display = "block";
+      link.title = "Visit " + url.hostname;
       if (!image || image.length > 1000100 || !/^data:image\/(png|webp|jpeg);base64,/.test(image)) return;
       const img = new Image();
       img.alt = "Sponsored advertisement";
       img.src = image;
       await img.decode();
-      view.querySelector(".ad").replaceWith(img);
-      view.querySelector("small").textContent = "ADVERTISEMENT · ADORBIT";
+      link.append(img);
+      view.querySelector(".ad").replaceWith(link);
+      view.querySelector("small").textContent = "ADVERTISEMENT · " + url.hostname;
     } catch { /* Keep the house banner if the local exchange is offline. */ }
   }
   load();
