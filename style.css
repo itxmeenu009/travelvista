@@ -1,0 +1,64 @@
+body {
+  --paper: #fbf9f3;
+  --ink: #153a32;
+  --muted: #526760;
+  --line: #ced9cf;
+  --accent: #18604d;
+  --contrast: white;
+  --title: "Fraunces Variable", Georgia, serif;
+  --weight: 510;
+  --radius: 12px;
+  --pill: 40px;
+}
+.travelvista .lead {
+  display: block;
+}
+.travelvista .hero {
+  min-height: clamp(490px, 63vh, 710px);
+  align-items: center;
+}
+.travelvista .hero:after {
+  background:
+    linear-gradient(90deg, #062d2bd9, transparent 85%),
+    linear-gradient(0deg, #00251c45, transparent);
+}
+.travelvista .copy {
+  max-width: 650px;
+  padding-left: 6%;
+}
+.travelvista .copy h1 {
+  font-size: clamp(54px, 6.5vw, 108px);
+  font-weight: 440;
+  line-height: 0.99;
+}
+.travelvista .copy .primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.travelvista .rail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 25px;
+  margin-top: 40px;
+}
+.travelvista .rail h2 {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--line);
+}
+.travelvista .rail img {
+  height: 128px;
+}
+@media (max-width: 990px) {
+  .travelvista .rail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .travelvista .hero {
+    align-items: end;
+  }
+  .travelvista .rail img {
+    height: 94px;
+  }
+}

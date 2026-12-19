@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account | TravelVista</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="travelvista">
+    <header>
+      <a href="index.html" class="logo">TravelVista</a>
+      <nav>
+        <a href="index.html">Home</a
+        ><a href="category.html?name=Europe">Europe</a
+        ><a href="category.html?name=Asia">Asia</a
+        ><a href="category.html?name=Islands">Islands</a
+        ><a href="category.html?name=Outdoors">Outdoors</a>
+      </nav>
+      <a href="login.html">Sign in</a>
+    </header>
+    <main>
+      <section class="auth">
+        <small>TravelVista</small>
+        <h1>Create account</h1>
+        <form method="post" id="signup">
+          <label
+            >Display name<input
+              required
+              name="display"
+              maxlength="60"
+              autocomplete="name"
+          /></label>
+          <label
+            >Email<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+          /></label>
+          <label
+            >Password<input
+              name="password"
+              autocomplete="new-password"
+              type="password"
+              minlength="6"
+              required
+          /></label>
+          <button class="primary">Sign up</button>
+        </form>
+        <button class="google" data-act="google">Continue with Google</button>
+
+        <p><a href="login.html">Back to sign in</a></p>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="index.html">TravelVista</a
+      ><span>© 2026 TravelVista</span><a href="about.html">About us</a
+      ><a href="privacy.html">Privacy</a><a href="index.html">Home ↑</a>
+    </footer>
+    <dialog></dialog>
+    <div role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+!.env.example
+f_script.txt
+.firebase/
+*-debug.log
