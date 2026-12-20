@@ -22,7 +22,19 @@
   const api = "https://adorbit-backend.vercel.app/ads/api/";
   const house = view.querySelector(".ad").cloneNode(true);
   const label = view.querySelector("small");
-  let observer, version, busy = false;
+  let observer, version, expiryTimer, deadline = 0, busy = false;
+  function expire() {
+    clearTimeout(expiryTimer);
+    if (!deadline) return;
+    const left = deadline - Date.now();
+    if (left > 0) {
+      expiryTimer = setTimeout(expire, Math.min(left, 2147483647));
+      return;
+    }
+    version = undefined;
+    fallback();
+    refresh();
+  }
   const key = "adorbit-viewer-" + slotId;
   let visitor = crypto.randomUUID();
   try {
@@ -34,7 +46,7 @@
     view.querySelector(".ad, a").replaceWith(node);
     label.textContent = caption;
   }
-  function fallback() { show(house.cloneNode(true), "ADORBIT · HOUSE AD"); }
+  function fallback() { deadline = 0; clearTimeout(expiryTimer); show(house.cloneNode(true), "ADORBIT · HOUSE AD"); }
   function track(ticket, kind) {
     if (!ticket) return;
     fetch(api + "ad-events", {
@@ -64,11 +76,12 @@
         body: JSON.stringify({slotId, device, visitor})
       });
       if (!response.ok) return;
-      const {image, destination, ticket} = await response.json();
+      const {image, destination, ticket, remainingMs} = await response.json();
       version = state;
       fallback();
       if (!image || !destination || image.length > 1000100 ||
           !/^data:image\/(png|webp|jpeg);base64,/.test(image)) return;
+      const end = remainingMs > 0 ? Date.now() + remainingMs : 0;
       const url = new URL(destination);
       if (url.protocol !== "https:" || url.username || url.password) return;
       const link = document.createElement("a");
@@ -94,6 +107,9 @@
       }
       link.addEventListener("click", () => track(ticket, "click"));
       link.addEventListener("auxclick", e => {if (e.button === 1) track(ticket, "click");});
+      if (end && end <= Date.now()) return;
+      deadline = end;
+      expire();
       show(link, "ADVERTISEMENT · " + url.hostname);
       const seen = new IntersectionObserver(entries => {
         if (entries.some(e => e.isIntersecting && e.intersectionRatio >= 0.5)) {
@@ -108,5 +124,6 @@
   }
   refresh();
   const timer = setInterval(() => host.isConnected ? refresh() : clearInterval(timer), 10000);
-  document.addEventListener("visibilitychange", refresh);
+  document.addEventListener("visibilitychange", () => { expire(); refresh(); });
+  window.addEventListener("pageshow", expire);
 })();
