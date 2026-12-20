@@ -22,7 +22,7 @@
         localStorage.setItem(key, visitor);
       } catch {}
       const device = innerWidth < 640 ? "Mobile" : innerWidth < 1024 ? "Tablet" : "Desktop";
-      const response = await fetch("https://a5c4409799bace.app.lhr.life/api/ad-requests", {
+      const response = await fetch("https://ff0671be3f3f56.app.lhr.life/api/ad-requests", {
         method:"POST", credentials:"omit", referrerPolicy:"no-referrer",
         signal:AbortSignal.timeout(12000),
         body:JSON.stringify({slotId,device,visitor})
